@@ -67,6 +67,34 @@ export const SOCIAL_PROFILE_URLS = {
   x: "https://x.com/VedantPopatGore",
 };
 
+export const PERPLEXITY_EXPLORER_PROJECT: Project = {
+  id: "proj-5",
+  title: "Perplexity Explorer",
+  codename: "LANTERN",
+  description:
+    "An interactive browser-based lab that uses DistilGPT-2 to reveal token probabilities, sentence perplexity, and next-token predictions.",
+  summary:
+    "Problem: Language-model confidence is difficult to interpret from a sentence alone. Solution: Visualize each token's probability and next-token predictions, then experiment with perplexity by hand.",
+  tags: ["AI/ML"],
+  techStack: ["JavaScript", "Transformers.js", "DistilGPT-2", "HTML", "CSS"],
+  githubUrl: "https://github.com/vdntgore-dev/perplexity-explorer",
+  liveUrl: "https://vdntgore-dev.github.io/perplexity-explorer/?v=05cec9e",
+  imageUrl: "",
+  features: [
+    "Calculate sentence perplexity with DistilGPT-2",
+    "Inspect token-by-token probabilities",
+    "View the model's top next-token predictions",
+    "Experiment with a manual probability simulator",
+  ],
+  architecture:
+    "Transformers.js loads the tokenizer and quantized DistilGPT-2 model in the browser, then renders token probabilities and predictions client-side.",
+  challenges: [
+    "Run language-model inference directly in the browser",
+    "Explain perplexity with token-level probability visualizations",
+    "Keep the manual simulator usable without downloading the model",
+  ],
+};
+
 export const defaultPortfolioData: PortfolioData = {
   name: "Vedant Gore",
   headline:
@@ -192,6 +220,7 @@ export const defaultPortfolioData: PortfolioData = {
         "Computing accurate timezone-aware coding streaks across platforms",
       ],
     },
+    PERPLEXITY_EXPLORER_PROJECT,
   ],
 
   skillCategories: [

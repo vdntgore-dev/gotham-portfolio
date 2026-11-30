@@ -14,10 +14,12 @@ import {
   PortfolioData,
   SocialLink,
   defaultPortfolioData,
+  PERPLEXITY_EXPLORER_PROJECT,
   SOCIAL_PROFILE_URLS,
 } from "@/data/portfolioData";
 
-const STORAGE_KEY = "gotham-portfolio-data-v1";
+const STORAGE_KEY = "gotham-portfolio-data-v2";
+const LEGACY_STORAGE_KEY = "gotham-portfolio-data-v1";
 
 export interface ToastState {
   id: number;
@@ -42,7 +44,7 @@ interface EditModeContextType {
 
 // ─── External Store for localStorage + in-memory edits ────────────────────────
 let memorySnapshot: PortfolioData | null = null;
-let cachedStorageRaw: string | null = null;
+let cachedStorageRaw: string | null | undefined;
 let cachedStorageParsed: PortfolioData = defaultPortfolioData;
 const listeners = new Set<() => void>();
 
@@ -62,19 +64,29 @@ function migrateSocialLink(link: SocialLink): SocialLink {
   return link;
 }
 
-function mergeWithDefaults(parsed: Partial<PortfolioData>): PortfolioData {
+function mergeWithDefaults(
+  parsed: Partial<PortfolioData>,
+  includeFeaturedProject = false
+): PortfolioData {
+  const projects = Array.isArray(parsed.projects)
+    ? parsed.projects.map((project) => ({
+        ...project,
+        githubUrl:
+          project.githubUrl === "https://github.com"
+            ? SOCIAL_PROFILE_URLS.github
+            : project.githubUrl,
+      }))
+    : defaultPortfolioData.projects;
+  const mergedProjects =
+    includeFeaturedProject &&
+    !projects.some((project) => project.id === PERPLEXITY_EXPLORER_PROJECT.id)
+      ? [...projects, PERPLEXITY_EXPLORER_PROJECT]
+      : projects;
+
   return {
     ...defaultPortfolioData,
     ...parsed,
-    projects: Array.isArray(parsed.projects)
-      ? parsed.projects.map((project) => ({
-          ...project,
-          githubUrl:
-            project.githubUrl === "https://github.com"
-              ? SOCIAL_PROFILE_URLS.github
-              : project.githubUrl,
-        }))
-      : defaultPortfolioData.projects,
+    projects: mergedProjects,
     skillCategories: Array.isArray(parsed.skillCategories)
       ? parsed.skillCategories
       : defaultPortfolioData.skillCategories,
@@ -95,14 +107,23 @@ function getClientSnapshot(): PortfolioData {
     return defaultPortfolioData;
   }
   try {
-    const raw = window.localStorage.getItem(STORAGE_KEY);
+    let raw = window.localStorage.getItem(STORAGE_KEY);
     if (raw !== cachedStorageRaw) {
       cachedStorageRaw = raw;
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<PortfolioData>;
         cachedStorageParsed = mergeWithDefaults(parsed);
       } else {
-        cachedStorageParsed = defaultPortfolioData;
+        const legacyRaw = window.localStorage.getItem(LEGACY_STORAGE_KEY);
+        if (legacyRaw) {
+          const parsed = JSON.parse(legacyRaw) as Partial<PortfolioData>;
+          cachedStorageParsed = mergeWithDefaults(parsed, true);
+          raw = JSON.stringify(cachedStorageParsed);
+          window.localStorage.setItem(STORAGE_KEY, raw);
+          cachedStorageRaw = raw;
+        } else {
+          cachedStorageParsed = defaultPortfolioData;
+        }
       }
     }
     return cachedStorageParsed;
@@ -124,7 +145,7 @@ function subscribeStore(listener: () => void) {
   const handleStorage = (e: StorageEvent) => {
     if (e.key === STORAGE_KEY) {
       memorySnapshot = null;
-      cachedStorageRaw = null;
+      cachedStorageRaw = undefined;
       emitStoreChange();
     }
   };
@@ -260,6 +281,7 @@ export function EditModeProvider({ children }: { children: ReactNode }) {
   const resetToDefault = useCallback(() => {
     try {
       window.localStorage.removeItem(STORAGE_KEY);
+      window.localStorage.removeItem(LEGACY_STORAGE_KEY);
     } catch {
       // ignore
     }
