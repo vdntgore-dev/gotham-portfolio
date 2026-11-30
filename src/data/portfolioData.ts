@@ -64,6 +64,7 @@ export const SOCIAL_PROFILE_URLS = {
   github: "https://github.com/vdntgore-dev",
   linkedin: "https://www.linkedin.com/in/vedant-gore-673915430/",
   codeforces: "https://codeforces.com/profile/VedantPopatGore",
+  x: "https://x.com/VedantPopatGore",
 };
 
 export const defaultPortfolioData: PortfolioData = {
@@ -315,6 +316,6 @@ export const defaultPortfolioData: PortfolioData = {
       url: SOCIAL_PROFILE_URLS.codeforces,
       iconName: "Trophy",
     },
-    { name: "Twitter / X", url: "https://x.com", iconName: "Twitter" },
+    { name: "Twitter / X", url: SOCIAL_PROFILE_URLS.x, iconName: "Twitter" },
   ],
 };

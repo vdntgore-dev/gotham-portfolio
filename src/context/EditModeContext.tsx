@@ -56,6 +56,9 @@ function migrateSocialLink(link: SocialLink): SocialLink {
   if (link.name === "Codeforces" && link.url === "https://codeforces.com") {
     return { ...link, url: SOCIAL_PROFILE_URLS.codeforces };
   }
+  if (link.name === "Twitter / X" && link.url === "https://x.com") {
+    return { ...link, url: SOCIAL_PROFILE_URLS.x };
+  }
   return link;
 }
 
