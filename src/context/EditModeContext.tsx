@@ -21,6 +21,7 @@ import {
 
 const STORAGE_KEY = "gotham-portfolio-data-v2";
 const LEGACY_STORAGE_KEY = "gotham-portfolio-data-v1";
+const REMOVED_PROJECT_IDS = new Set(["proj-2", "proj-3", "proj-4"]);
 
 export interface ToastState {
   id: number;
@@ -70,17 +71,20 @@ function mergeWithDefaults(
   includeFeaturedProject = false
 ): PortfolioData {
   const projects = Array.isArray(parsed.projects)
-    ? parsed.projects.map((project) => ({
-        ...project,
-        githubUrl:
-          project.githubUrl === "https://github.com"
-            ? SOCIAL_PROFILE_URLS.github
-            : project.githubUrl,
-        liveUrl:
-          project.id === "proj-1" && project.liveUrl === "https://example.com"
-            ? PROJECT_LIVE_URLS.llmPipelineExplorer
-            : project.liveUrl,
-      }))
+    ? parsed.projects
+        .filter((project) => !REMOVED_PROJECT_IDS.has(project.id))
+        .map((project) => ({
+          ...project,
+          githubUrl:
+            project.githubUrl === "https://github.com"
+              ? SOCIAL_PROFILE_URLS.github
+              : project.githubUrl,
+          liveUrl:
+            project.id === "proj-1" &&
+            project.liveUrl === "https://example.com"
+              ? PROJECT_LIVE_URLS.llmPipelineExplorer
+              : project.liveUrl,
+        }))
     : defaultPortfolioData.projects;
   const mergedProjects =
     includeFeaturedProject &&
