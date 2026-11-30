@@ -19,6 +19,7 @@ import {
 
 const NAV_LINKS = [
   { label: "Case Files", href: "#projects" },
+  { label: "Tasks Done", href: "#tasks-done" },
   { label: "Arsenal", href: "#skills" },
   { label: "Missions", href: "#timeline" },
   { label: "Comms", href: "#contact" },

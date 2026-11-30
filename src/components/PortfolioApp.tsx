@@ -4,6 +4,7 @@ import { EditModeProvider } from "@/context/EditModeContext";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import TasksDoneSection from "@/components/TasksDoneSection";
 import SkillsSection from "@/components/SkillsSection";
 import TimelineSection from "@/components/TimelineSection";
 import ContactSection from "@/components/ContactSection";
@@ -15,6 +16,7 @@ export default function PortfolioApp() {
       <main className="flex-1">
         <HeroSection />
         <ProjectsSection />
+        <TasksDoneSection />
         <SkillsSection />
         <TimelineSection />
         <ContactSection />

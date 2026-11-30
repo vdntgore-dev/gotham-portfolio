@@ -45,6 +45,13 @@ export interface SocialLink {
   iconName: string;
 }
 
+export interface GitRepository {
+  name: string;
+  url: string;
+  language: string | null;
+  isFork: boolean;
+}
+
 export interface PortfolioData {
   name: string;
   headline: string;
@@ -70,6 +77,57 @@ export const SOCIAL_PROFILE_URLS = {
 export const PROJECT_LIVE_URLS = {
   llmPipelineExplorer: "https://vedantgore.vercel.app/",
 };
+
+export const PUBLIC_GIT_REPOSITORIES: GitRepository[] = [
+  {
+    name: "gotham-portfolio",
+    url: "https://github.com/vdntgore-dev/gotham-portfolio",
+    language: "TypeScript",
+    isFork: false,
+  },
+  {
+    name: "perplexity-explorer",
+    url: "https://github.com/vdntgore-dev/perplexity-explorer",
+    language: "HTML",
+    isFork: false,
+  },
+  {
+    name: "giganiga",
+    url: "https://github.com/vdntgore-dev/giganiga",
+    language: "HTML",
+    isFork: false,
+  },
+  {
+    name: "ML-CaPsule",
+    url: "https://github.com/vdntgore-dev/ML-CaPsule",
+    language: "Jupyter Notebook",
+    isFork: true,
+  },
+  {
+    name: "Git-learning",
+    url: "https://github.com/vdntgore-dev/Git-learning",
+    language: null,
+    isFork: false,
+  },
+  {
+    name: "Yo-YO",
+    url: "https://github.com/vdntgore-dev/Yo-YO",
+    language: null,
+    isFork: false,
+  },
+  {
+    name: "Ved",
+    url: "https://github.com/vdntgore-dev/Ved",
+    language: "Python",
+    isFork: false,
+  },
+  {
+    name: "Git-HUB-Storage",
+    url: "https://github.com/vdntgore-dev/Git-HUB-Storage",
+    language: null,
+    isFork: false,
+  },
+];
 
 export const PERPLEXITY_EXPLORER_PROJECT: Project = {
   id: "proj-5",

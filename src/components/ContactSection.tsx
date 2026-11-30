@@ -64,7 +64,7 @@ export default function ContactSection() {
             <div className="flex items-center gap-2.5 mb-2">
               <Radio size={18} className="text-bat-amber" />
               <span className="font-mono text-xs text-bat-amber tracking-[0.25em] uppercase">
-                {"// SECTOR_04 // SECURE COMMS"}
+                {"// SECTOR_05 // SECURE COMMS"}
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide">
