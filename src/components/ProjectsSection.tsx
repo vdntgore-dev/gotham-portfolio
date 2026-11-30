@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useEditMode } from "@/context/EditModeContext";
-import { Project } from "@/data/portfolioData";
+import { Project, SOCIAL_PROFILE_URLS } from "@/data/portfolioData";
 import {
   HudBrackets,
   GithubGlyph,
@@ -36,7 +36,7 @@ function createEmptyProject(): Project {
     summary: "",
     tags: ["Full-Stack"],
     techStack: ["TypeScript", "Next.js"],
-    githubUrl: "https://github.com/vdntgore-dev",
+    githubUrl: SOCIAL_PROFILE_URLS.github,
     liveUrl: "",
     imageUrl: "",
     features: ["Interactive core workflow", "Modular system design"],

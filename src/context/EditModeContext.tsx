@@ -10,7 +10,11 @@ import React, {
   useSyncExternalStore,
   ReactNode,
 } from "react";
-import { PortfolioData, defaultPortfolioData } from "@/data/portfolioData";
+import {
+  PortfolioData,
+  defaultPortfolioData,
+  SOCIAL_PROFILE_URLS,
+} from "@/data/portfolioData";
 
 const STORAGE_KEY = "gotham-portfolio-data-v1";
 
@@ -46,7 +50,13 @@ function mergeWithDefaults(parsed: Partial<PortfolioData>): PortfolioData {
     ...defaultPortfolioData,
     ...parsed,
     projects: Array.isArray(parsed.projects)
-      ? parsed.projects
+      ? parsed.projects.map((project) => ({
+          ...project,
+          githubUrl:
+            project.githubUrl === "https://github.com"
+              ? SOCIAL_PROFILE_URLS.github
+              : project.githubUrl,
+        }))
       : defaultPortfolioData.projects,
     skillCategories: Array.isArray(parsed.skillCategories)
       ? parsed.skillCategories
@@ -55,7 +65,15 @@ function mergeWithDefaults(parsed: Partial<PortfolioData>): PortfolioData {
       ? parsed.timeline
       : defaultPortfolioData.timeline,
     socialLinks: Array.isArray(parsed.socialLinks)
-      ? parsed.socialLinks
+      ? parsed.socialLinks.map((link) => ({
+          ...link,
+          url:
+            link.name === "GitHub" && link.url === "https://github.com"
+              ? SOCIAL_PROFILE_URLS.github
+              : link.name === "LinkedIn" && link.url === "https://linkedin.com"
+                ? SOCIAL_PROFILE_URLS.linkedin
+                : link.url,
+        }))
       : defaultPortfolioData.socialLinks,
   };
 }

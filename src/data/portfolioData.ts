@@ -60,6 +60,11 @@ export interface PortfolioData {
   socialLinks: SocialLink[];
 }
 
+export const SOCIAL_PROFILE_URLS = {
+  github: "https://github.com/vdntgore-dev",
+  linkedin: "https://www.linkedin.com/in/vedant-gore-673915430/",
+};
+
 export const defaultPortfolioData: PortfolioData = {
   name: "Vedant Gore",
   headline:
@@ -83,7 +88,7 @@ export const defaultPortfolioData: PortfolioData = {
         "Problem: LLM chains behave like opaque black boxes during multi-step retrieval. Solution: Real-time WebSocket tracer visualizing token probabilities, RAG chunks, and attention weights.",
       tags: ["AI/ML", "Full-Stack"],
       techStack: ["Python", "FastAPI", "React", "D3.js", "PyTorch", "WebSocket"],
-      githubUrl: "https://github.com/vdntgore-dev",
+      githubUrl: SOCIAL_PROFILE_URLS.github,
       liveUrl: "https://example.com",
       imageUrl: "",
       features: [
@@ -111,7 +116,7 @@ export const defaultPortfolioData: PortfolioData = {
         "Problem: Static textbook diagrams hide algorithmic state transitions. Solution: Deterministic frame-by-frame execution engine with an interactive graph builder and Big-O telemetry.",
       tags: ["Algorithms", "Full-Stack"],
       techStack: ["TypeScript", "Next.js", "Tailwind CSS", "Canvas API", "Zustand"],
-      githubUrl: "https://github.com/vdntgore-dev",
+      githubUrl: SOCIAL_PROFILE_URLS.github,
       liveUrl: "https://example.com",
       imageUrl: "",
       features: [
@@ -139,7 +144,7 @@ export const defaultPortfolioData: PortfolioData = {
         "Problem: Manual monitoring of multi-feed campus cameras misses critical anomalies. Solution: Multi-stream YOLOv8 inference pipeline with spatial heatmaps and instant alert routing.",
       tags: ["AI/ML"],
       techStack: ["Python", "YOLOv8", "OpenCV", "FastAPI", "PostgreSQL", "Redis", "Docker"],
-      githubUrl: "https://github.com/vdntgore-dev",
+      githubUrl: SOCIAL_PROFILE_URLS.github,
       liveUrl: "",
       imageUrl: "",
       features: [
@@ -167,7 +172,7 @@ export const defaultPortfolioData: PortfolioData = {
         "Problem: Engineering progress is fragmented across coding platforms. Solution: Unified GraphQL/REST aggregator with topic mastery radar charts and automated streak analytics.",
       tags: ["Full-Stack", "Algorithms"],
       techStack: ["TypeScript", "Next.js", "Prisma", "PostgreSQL", "NextAuth", "Recharts"],
-      githubUrl: "https://github.com/vdntgore-dev",
+      githubUrl: SOCIAL_PROFILE_URLS.github,
       liveUrl: "https://example.com",
       imageUrl: "",
       features: [
@@ -296,12 +301,12 @@ export const defaultPortfolioData: PortfolioData = {
   socialLinks: [
     {
       name: "GitHub",
-      url: "https://github.com/vdntgore-dev",
+      url: SOCIAL_PROFILE_URLS.github,
       iconName: "Github",
     },
     {
       name: "LinkedIn",
-      url: "https://www.linkedin.com/in/vedant-gore-673915430/",
+      url: SOCIAL_PROFILE_URLS.linkedin,
       iconName: "Linkedin",
     },
     { name: "Codeforces", url: "https://codeforces.com", iconName: "Trophy" },
