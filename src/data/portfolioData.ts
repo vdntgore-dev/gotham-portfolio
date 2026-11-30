@@ -299,7 +299,11 @@ export const defaultPortfolioData: PortfolioData = {
       url: "https://github.com/vdntgore-dev",
       iconName: "Github",
     },
-    { name: "LinkedIn", url: "https://linkedin.com", iconName: "Linkedin" },
+    {
+      name: "LinkedIn",
+      url: "https://www.linkedin.com/in/vedant-gore-673915430/",
+      iconName: "Linkedin",
+    },
     { name: "Codeforces", url: "https://codeforces.com", iconName: "Trophy" },
     { name: "Twitter / X", url: "https://x.com", iconName: "Twitter" },
   ],
