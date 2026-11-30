@@ -12,6 +12,7 @@ import React, {
 } from "react";
 import {
   PortfolioData,
+  SocialLink,
   defaultPortfolioData,
   SOCIAL_PROFILE_URLS,
 } from "@/data/portfolioData";
@@ -45,6 +46,19 @@ let cachedStorageRaw: string | null = null;
 let cachedStorageParsed: PortfolioData = defaultPortfolioData;
 const listeners = new Set<() => void>();
 
+function migrateSocialLink(link: SocialLink): SocialLink {
+  if (link.name === "GitHub" && link.url === "https://github.com") {
+    return { ...link, url: SOCIAL_PROFILE_URLS.github };
+  }
+  if (link.name === "LinkedIn" && link.url === "https://linkedin.com") {
+    return { ...link, url: SOCIAL_PROFILE_URLS.linkedin };
+  }
+  if (link.name === "Codeforces" && link.url === "https://codeforces.com") {
+    return { ...link, url: SOCIAL_PROFILE_URLS.codeforces };
+  }
+  return link;
+}
+
 function mergeWithDefaults(parsed: Partial<PortfolioData>): PortfolioData {
   return {
     ...defaultPortfolioData,
@@ -65,15 +79,7 @@ function mergeWithDefaults(parsed: Partial<PortfolioData>): PortfolioData {
       ? parsed.timeline
       : defaultPortfolioData.timeline,
     socialLinks: Array.isArray(parsed.socialLinks)
-      ? parsed.socialLinks.map((link) => ({
-          ...link,
-          url:
-            link.name === "GitHub" && link.url === "https://github.com"
-              ? SOCIAL_PROFILE_URLS.github
-              : link.name === "LinkedIn" && link.url === "https://linkedin.com"
-                ? SOCIAL_PROFILE_URLS.linkedin
-                : link.url,
-        }))
+      ? parsed.socialLinks.map(migrateSocialLink)
       : defaultPortfolioData.socialLinks,
   };
 }

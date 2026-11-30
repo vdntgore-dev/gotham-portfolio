@@ -63,6 +63,7 @@ export interface PortfolioData {
 export const SOCIAL_PROFILE_URLS = {
   github: "https://github.com/vdntgore-dev",
   linkedin: "https://www.linkedin.com/in/vedant-gore-673915430/",
+  codeforces: "https://codeforces.com/profile/VedantPopatGore",
 };
 
 export const defaultPortfolioData: PortfolioData = {
@@ -309,7 +310,11 @@ export const defaultPortfolioData: PortfolioData = {
       url: SOCIAL_PROFILE_URLS.linkedin,
       iconName: "Linkedin",
     },
-    { name: "Codeforces", url: "https://codeforces.com", iconName: "Trophy" },
+    {
+      name: "Codeforces",
+      url: SOCIAL_PROFILE_URLS.codeforces,
+      iconName: "Trophy",
+    },
     { name: "Twitter / X", url: "https://x.com", iconName: "Twitter" },
   ],
 };
