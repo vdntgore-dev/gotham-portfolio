@@ -36,7 +36,7 @@ function createEmptyProject(): Project {
     summary: "",
     tags: ["Full-Stack"],
     techStack: ["TypeScript", "Next.js"],
-    githubUrl: "https://github.com",
+    githubUrl: "https://github.com/vdntgore-dev",
     liveUrl: "",
     imageUrl: "",
     features: ["Interactive core workflow", "Modular system design"],
