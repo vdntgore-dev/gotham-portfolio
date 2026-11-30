@@ -67,6 +67,10 @@ export const SOCIAL_PROFILE_URLS = {
   x: "https://x.com/VedantPopatGore",
 };
 
+export const PROJECT_LIVE_URLS = {
+  llmPipelineExplorer: "https://vedantgore.vercel.app/",
+};
+
 export const PERPLEXITY_EXPLORER_PROJECT: Project = {
   id: "proj-5",
   title: "Perplexity Explorer",
@@ -119,7 +123,7 @@ export const defaultPortfolioData: PortfolioData = {
       tags: ["AI/ML", "Full-Stack"],
       techStack: ["Python", "FastAPI", "React", "D3.js", "PyTorch", "WebSocket"],
       githubUrl: SOCIAL_PROFILE_URLS.github,
-      liveUrl: "https://example.com",
+      liveUrl: PROJECT_LIVE_URLS.llmPipelineExplorer,
       imageUrl: "",
       features: [
         "Real-time attention head & token probability heatmap",

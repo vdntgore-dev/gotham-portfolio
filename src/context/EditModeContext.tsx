@@ -15,6 +15,7 @@ import {
   SocialLink,
   defaultPortfolioData,
   PERPLEXITY_EXPLORER_PROJECT,
+  PROJECT_LIVE_URLS,
   SOCIAL_PROFILE_URLS,
 } from "@/data/portfolioData";
 
@@ -75,6 +76,10 @@ function mergeWithDefaults(
           project.githubUrl === "https://github.com"
             ? SOCIAL_PROFILE_URLS.github
             : project.githubUrl,
+        liveUrl:
+          project.id === "proj-1" && project.liveUrl === "https://example.com"
+            ? PROJECT_LIVE_URLS.llmPipelineExplorer
+            : project.liveUrl,
       }))
     : defaultPortfolioData.projects;
   const mergedProjects =
