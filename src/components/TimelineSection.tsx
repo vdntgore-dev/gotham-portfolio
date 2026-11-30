@@ -90,7 +90,7 @@ export default function TimelineSection() {
             <div className="flex items-center gap-2.5 mb-2">
               <Clock size={18} className="text-bat-amber" />
               <span className="font-mono text-xs text-bat-amber tracking-[0.25em] uppercase">
-                {"// SECTOR_04 // MISSION LOG"}
+                {"// SECTOR_05 // MISSION LOG"}
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide">

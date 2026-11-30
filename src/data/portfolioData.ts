@@ -52,6 +52,13 @@ export interface GitRepository {
   isFork: boolean;
 }
 
+export interface OpenSourcePullRequest {
+  taskId: string;
+  number: number;
+  title: string;
+  url: string;
+}
+
 export interface PortfolioData {
   name: string;
   headline: string;
@@ -96,6 +103,69 @@ export const PUBLIC_GIT_REPOSITORIES: GitRepository[] = [
     url: "https://github.com/vdntgore-dev/ML-CaPsule",
     language: "Jupyter Notebook",
     isFork: true,
+  },
+];
+
+export const SAI_PULL_REQUESTS: OpenSourcePullRequest[] = [
+  {
+    taskId: "R41-T051",
+    number: 98,
+    title: "Add regression dataset schema validator",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/98",
+  },
+  {
+    taskId: "R41-T052",
+    number: 97,
+    title: "Add deterministic leakage-free split manifest",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/97",
+  },
+  {
+    taskId: "R41-T053",
+    number: 96,
+    title: "Add training-mean regression baseline",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/96",
+  },
+  {
+    taskId: "R41-T054",
+    number: 95,
+    title: "Add explicit metric correctness fixture",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/95",
+  },
+  {
+    taskId: "R41-T055",
+    number: 94,
+    title: "Add training-only preprocessing fixture",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/94",
+  },
+  {
+    taskId: "R41-T056",
+    number: 93,
+    title: "Add bounded classification smoke fixture",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/93",
+  },
+  {
+    taskId: "R41-T057",
+    number: 92,
+    title: "Add reproducible time-series configuration fixture",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/92",
+  },
+  {
+    taskId: "R41-T058",
+    number: 91,
+    title: "Add clustering error-analysis fixture",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/91",
+  },
+  {
+    taskId: "R41-T059",
+    number: 90,
+    title: "Test time-series forecasting interface robustness",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/90",
+  },
+  {
+    taskId: "R41-T060",
+    number: 89,
+    title: "Add saved topic-clustering pipeline interface",
+    url: "https://github.com/S-AI-Projects/ML-CaPsule/pull/89",
   },
 ];
 

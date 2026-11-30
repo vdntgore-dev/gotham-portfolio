@@ -75,7 +75,7 @@ export default function SkillsSection() {
           <div className="flex items-center gap-2.5 mb-2">
             <Crosshair size={18} className="text-bat-amber" />
             <span className="font-mono text-xs text-bat-amber tracking-[0.25em] uppercase">
-              {"// SECTOR_03 // TECH ARSENAL"}
+              {"// SECTOR_04 // TECH ARSENAL"}
             </span>
           </div>
           <h2 className="font-display text-3xl sm:text-4xl font-bold text-white tracking-wide">

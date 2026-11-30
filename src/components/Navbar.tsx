@@ -20,6 +20,7 @@ import {
 const NAV_LINKS = [
   { label: "Case Files", href: "#projects" },
   { label: "Tasks Done", href: "#tasks-done" },
+  { label: "S&AI PRs", href: "#contributions" },
   { label: "Arsenal", href: "#skills" },
   { label: "Missions", href: "#timeline" },
   { label: "Comms", href: "#contact" },
@@ -107,7 +108,7 @@ export default function Navbar() {
           </div>
 
           {/* Center: Section Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 shrink-0" aria-label="Primary">
+          <nav className="hidden lg:flex items-center gap-0.5 lg:gap-1 shrink-0" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
@@ -197,7 +198,7 @@ export default function Navbar() {
             {/* Mobile Hamburger */}
             <button
               type="button"
-              className="md:hidden p-2 text-gray-400 hover:text-bat-amber transition-colors"
+              className="lg:hidden p-2 text-gray-400 hover:text-bat-amber transition-colors"
               onClick={() => setMobileOpen(!mobileOpen)}
               aria-label="Toggle navigation menu"
             >
@@ -208,7 +209,7 @@ export default function Navbar() {
 
         {/* Mobile Nav Drawer */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-gotham-border py-3 space-y-1">
+          <div className="lg:hidden border-t border-gotham-border py-3 space-y-1">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
