@@ -92,40 +92,10 @@ export const PUBLIC_GIT_REPOSITORIES: GitRepository[] = [
     isFork: false,
   },
   {
-    name: "giganiga",
-    url: "https://github.com/vdntgore-dev/giganiga",
-    language: "HTML",
-    isFork: false,
-  },
-  {
     name: "ML-CaPsule",
     url: "https://github.com/vdntgore-dev/ML-CaPsule",
     language: "Jupyter Notebook",
     isFork: true,
-  },
-  {
-    name: "Git-learning",
-    url: "https://github.com/vdntgore-dev/Git-learning",
-    language: null,
-    isFork: false,
-  },
-  {
-    name: "Yo-YO",
-    url: "https://github.com/vdntgore-dev/Yo-YO",
-    language: null,
-    isFork: false,
-  },
-  {
-    name: "Ved",
-    url: "https://github.com/vdntgore-dev/Ved",
-    language: "Python",
-    isFork: false,
-  },
-  {
-    name: "Git-HUB-Storage",
-    url: "https://github.com/vdntgore-dev/Git-HUB-Storage",
-    language: null,
-    isFork: false,
   },
 ];
 
