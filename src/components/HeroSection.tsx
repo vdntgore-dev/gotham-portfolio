@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { useEditMode } from "@/context/EditModeContext";
 import EditableText from "./EditableText";
+import BatFlightAnimation from "./BatFlightAnimation";
 import { SocialIcon } from "./HudElements";
 import {
   ChevronDown,
@@ -52,6 +53,8 @@ export default function HeroSection() {
 
   return (
     <section className="relative min-h-[calc(100vh-4rem)] flex items-center justify-center py-16 sm:py-24 overflow-hidden">
+      <BatFlightAnimation />
+
       {/* Radial Bat-Signal spotlight */}
       <div
         aria-hidden="true"
@@ -68,7 +71,7 @@ export default function HeroSection() {
         <span className="w-1.5 h-1.5 rounded-full bg-emerald-400/70 animate-pulse" />
       </div>
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Terminal Status Badge */}
         <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gotham-border bg-gotham-surface/85 backdrop-blur-sm mb-8 shadow-[0_0_24px_rgba(0,0,0,0.4)]">
           <Terminal size={13} className="text-bat-amber" />
